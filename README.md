@@ -83,8 +83,10 @@ actually resolves the registry is printed, and so is the solution it produces.
 ## Requirements
 
 Python **3.10 or newer**. Nothing else: no `pip install` of a dependency, no
-virtualenv, no build step. The implementation uses only the standard library
-(`dataclasses`, `argparse`, `json`, `itertools`, `re`, `unittest`).
+virtualenv, no build step. The implementation imports five modules and five
+names — `argparse`, `itertools`, `json`, `re`, `sys`, and `dataclass`, `field`,
+`replace`, `cmp_to_key`, `total_ordering` — and nothing outside the standard
+library. The test suite is `unittest`.
 
 ## Install and run
 
