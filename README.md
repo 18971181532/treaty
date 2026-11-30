@@ -118,16 +118,18 @@ pkg studio
     needs render ^2.2
     needs codec ^1.1
 
+pkg render
+  2.1.0
+    needs maths ^1.0
+  2.2.0
+    needs maths ^1.1
+    needs plugin ^0.4
+
 pkg plugin
   0.4.0
   0.4.1
   0.5.0-rc.1
   0.5.0 yanked
-
-pkg render
-  2.2.0
-    needs maths ^1.1
-    needs plugin ^0.4
 ...
 ```
 
@@ -319,17 +321,17 @@ treaty: bad registry: broken.treaty:2: '1.2.3+build.7' carries build metadata
 
 ## The range language
 
-| written | means | canonical form |
-| --- | --- | --- |
-| `^1.2.3` | `>=1.2.3, <2.0.0` | `>=1.2.3, <2.0.0` |
-| `^0.2.3` | `>=0.2.3, <0.3.0` | caret treats `0.x` as breaking |
-| `~1.2.3` | `>=1.2.3, <1.3.0` | `>=1.2.3, <1.3.0` |
-| `1.2` | `>=1.2.0, <1.3.0` | two parts is a minor range |
-| `1.2.3 - 2.0.0` | `>=1.2.3, <=2.0.0` | inclusive on both ends |
-| `^1.0 \|\| ^2.0` | `>=1.0.0, <3.0.0` | touching spans merge |
-| `>=1.0, <2.0, !=1.5.0` | `>=1.0.0, <1.5.0 \|\| >1.5.0, <2.0.0` | `!=` is a hole, not a filter |
-| `*` | everything | `*` |
-| `<none>` | nothing | `<none>` |
+| written | canonical form, and the rule behind it |
+| --- | --- |
+| `^1.2.3` | `>=1.2.3, <2.0.0` — caret allows later minors and patches |
+| `^0.2.3` | `>=0.2.3, <0.3.0` — for `0.x` the caret stops at the next minor |
+| `~1.2.3` | `>=1.2.3, <1.3.0` — tilde allows patches only |
+| `1.2` | `>=1.2.0, <1.3.0` — two parts is a minor range |
+| `1.2.3 - 2.0.0` | `>=1.2.3, <=2.0.0` — the hyphen form includes both ends |
+| `^1.0 \|\| ^2.0` | `>=1.0.0, <3.0.0` — touching spans merge into one |
+| `>=1.0, <2.0, !=1.5.0` | `>=1.0.0, <1.5.0 \|\| >1.5.0, <2.0.0` — `!=` is a hole, not a filter |
+| `*` | `*` — every version |
+| `<none>` | `<none>` — no version at all |
 
 Everything on the right is what `treaty fmt` writes and what the parser reads
 back, which is how the set algebra stays honest: two ranges are equal exactly
