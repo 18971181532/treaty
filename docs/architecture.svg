@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">treaty architecture</title>
+  <desc id="desc">A registry is parsed into versions and ranges; the resolver searches over candidate versions, checking every new requirement immediately and jumping back to the package that caused a dead end. It ends in either a set of versions or a conflict that names the requirements and the reason. Each outcome has an independent certificate: check for a solution, audit for a conflict. Neither re-runs the resolver.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a97a8"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a7cbf"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c47a2b"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="640" fill="#ffffff"/>
+
+  <text x="40" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="600" fill="#111827">treaty</text>
+  <text x="112" y="42" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6b80">every package states its demand; the resolver finds the one set of versions they all accept</text>
+
+  <line x1="40" y1="58" x2="860" y2="58" stroke="#e5e9f0" stroke-width="1"/>
+
+  <!-- stage 1 -->
+  <rect x="310" y="80" width="280" height="54" rx="7" fill="#f7f9fc" stroke="#cfd8e3" stroke-width="1.2"/>
+  <text x="450" y="103" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#1f2937">a .treaty registry</text>
+  <text x="450" y="122" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7a8f">pkg · version · needs · yanked</text>
+
+  <line x1="450" y1="134" x2="450" y2="154" stroke="#8a97a8" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- stage 2 -->
+  <rect x="310" y="156" width="280" height="54" rx="7" fill="#f7f9fc" stroke="#cfd8e3" stroke-width="1.2"/>
+  <text x="450" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#1f2937">parser</text>
+  <text x="450" y="198" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7a8f">versions, ranges, one error per line</text>
+
+  <line x1="450" y1="210" x2="450" y2="230" stroke="#8a97a8" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- stage 3 -->
+  <rect x="310" y="232" width="280" height="64" rx="7" fill="#eef4ff" stroke="#4a7cbf" stroke-width="1.6"/>
+  <text x="450" y="256" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#1b3a63">Registry</text>
+  <text x="450" y="275" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#3f6ba3">a range is a set of spans, not a predicate</text>
+  <text x="450" y="290" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#3f6ba3">so intersection always has an answer</text>
+
+  <!-- branch -->
+  <path d="M 450 296 L 450 316 L 165 316 L 165 336" fill="none" stroke="#8a97a8" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M 450 316 L 735 316 L 735 336" fill="none" stroke="#8a97a8" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- solution -->
+  <rect x="40" y="340" width="250" height="58" rx="7" fill="#eefaf1" stroke="#2f8a52" stroke-width="1.6"/>
+  <text x="165" y="363" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#14532d">Solution</text>
+  <text x="165" y="382" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#2f6b45">one version per package, no exceptions</text>
+
+  <!-- conflict -->
+  <rect x="610" y="340" width="250" height="58" rx="7" fill="#fff4e8" stroke="#c47a2b" stroke-width="1.6"/>
+  <text x="735" y="363" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#7a4410">Conflict</text>
+  <text x="735" y="382" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9a5a20">who asked, for what, and why it is empty</text>
+
+  <line x1="165" y1="398" x2="165" y2="434" stroke="#8a97a8" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="735" y1="398" x2="735" y2="434" stroke="#8a97a8" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- check -->
+  <rect x="40" y="438" width="250" height="56" rx="7" fill="#f7f9fc" stroke="#cfd8e3" stroke-width="1.2"/>
+  <text x="165" y="461" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#1f2937">check</text>
+  <text x="165" y="480" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7a8f">every requirement, in the file, holds</text>
+
+  <!-- audit -->
+  <rect x="610" y="438" width="250" height="56" rx="7" fill="#f7f9fc" stroke="#cfd8e3" stroke-width="1.2"/>
+  <text x="735" y="461" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#1f2937">audit</text>
+  <text x="735" y="480" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7a8f">each demand is real, the reason is true</text>
+
+  <!-- repair -->
+  <rect x="610" y="530" width="250" height="56" rx="7" fill="#fff4e8" stroke="#c47a2b" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="735" y="553" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#7a4410">repair</text>
+  <text x="735" y="572" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9a5a20">the fewest edits that would have settled it</text>
+
+  <path d="M 860 369 L 874 369 L 874 558 L 864 558" fill="none" stroke="#c47a2b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+
+  <!-- what the search does, in the margin beside the core box -->
+  <text x="40" y="248" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">newest candidate first,</text>
+  <text x="40" y="265" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">so the answer is also the</text>
+  <text x="40" y="282" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">one people expected</text>
+
+  <text x="610" y="248" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">a dead end remembers who</text>
+  <text x="610" y="265" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">caused it, and jumps back</text>
+  <text x="610" y="282" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">there instead of one step</text>
+
+  <line x1="40" y1="508" x2="860" y2="508" stroke="#e5e9f0" stroke-width="1"/>
+
+  <text x="40" y="530" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">Both outcomes are files: solve --json writes one, check and audit read one back.</text>
+  <text x="40" y="548" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#445266">Neither verifier re-runs the resolver, so a certificate is evidence, not a rehearsal.</text>
+</svg>

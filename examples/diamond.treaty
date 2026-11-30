@@ -1,0 +1,24 @@
+# Two branches of one dependency tree disagree about a shared package.
+#
+# `left` was written against base 1.x and `right` against base 2.x, and both
+# are required by `app`.  No version of base satisfies the two of them.
+#
+#   python run.py solve examples/diamond.treaty app
+#   python run.py repair examples/diamond.treaty app
+
+pkg app
+  1.0.0
+    needs left ^1.0
+    needs right ^1.0
+
+pkg left
+  1.0.0
+    needs base ^1.0
+
+pkg right
+  1.0.0
+    needs base ^2.0
+
+pkg base
+  1.0.0
+  1.2.0

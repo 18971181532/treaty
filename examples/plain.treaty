@@ -1,0 +1,21 @@
+# A registry with nothing wrong with it.
+#
+#   python run.py solve examples/plain.treaty app
+#   python run.py graph examples/plain.treaty app
+
+pkg app
+  1.0.0
+    needs http ^2.0
+    needs json ^1.0
+
+pkg http
+  2.0.0
+  2.1.0
+    needs tls ^1.0
+
+pkg json
+  1.4.0
+
+pkg tls
+  1.0.0
+  1.1.0

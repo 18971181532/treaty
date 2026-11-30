@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.treaty text
+*.svg text
+*.png binary

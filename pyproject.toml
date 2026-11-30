@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "treaty"
+version = "1.0.0"
+description = "Pick one version per package so that every requirement holds, or say exactly which requirements cannot all hold."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "遥か" }]
+keywords = [
+    "semver",
+    "version-resolution",
+    "dependency-resolution",
+    "sat",
+    "backjumping",
+    "package-manager",
+    "lockfile",
+    "proof",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+treaty = "treaty.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/18971181532/treaty"
+
+[tool.setuptools]
+packages = ["treaty"]
+
+[tool.setuptools.package-data]
+treaty = ["py.typed"]
